@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-crm-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/cluster-issuer: letsencrypt-prod  # Request SSL cert from Let's Encrypt
+spec:
+  tls:
+  - hosts:
+    - kfir-cowsay.ddns.net
+    secretName: demo-crm-tls  # Secret where the certificate will be stored
+  rules:
+  - host: kfir-cowsay.ddns.net
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: demo-crm-service
+            port:
+              number: 80

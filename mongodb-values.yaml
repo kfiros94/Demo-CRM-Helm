@@ -1,0 +1,37 @@
+# MongoDB configuration
+auth:
+  enabled: true
+  rootUser: admin
+  rootPassword: password123
+
+# Architecture - this is key for replica sets
+architecture: replicaset
+
+# Replica Set configuration
+replicaSet:
+  enabled: true
+  name: rs0
+  useHostnames: true
+
+# Number of replicas
+replicaCount: 2
+
+# Persistence configuration
+persistence:
+  enabled: true
+  size: 5Gi
+
+# Service configuration
+service:
+  type: ClusterIP
+  ports:
+    mongodb: 27017
+
+# Resources
+resources:
+  requests:
+    memory: 256Mi
+    cpu: 250m
+  limits:
+    memory: 512Mi
+    cpu: 500m
